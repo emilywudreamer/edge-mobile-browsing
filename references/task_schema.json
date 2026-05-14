@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Edge Mobile Browsing Task",
+  "description": "Schema for Edge Mobile automated browsing tasks",
+  "type": "object",
+  "required": ["task_id", "description", "steps"],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]+$",
+      "description": "Unique task identifier, e.g. EM-001"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable task description"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Starting URL for the task"
+    },
+    "requires_auth": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether MSA/enterprise login is needed"
+    },
+    "auth_type": {
+      "type": "string",
+      "enum": ["none", "msa", "aad", "google"],
+      "default": "none"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 600,
+      "default": 120
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["action"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["navigate", "tap", "type", "scroll", "screenshot", "wait", "back", "assert_text", "assert_element"]
+          },
+          "target": {
+            "type": "string",
+            "description": "CSS selector, text content, or coordinates (x,y)"
+          },
+          "value": {
+            "type": "string",
+            "description": "Input value for type action, URL for navigate"
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["up", "down", "left", "right"],
+            "description": "Scroll direction"
+          },
+          "wait_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 1000
+          },
+          "screenshot_label": {
+            "type": "string",
+            "description": "Label for this screenshot step"
+          }
+        }
+      }
+    },
+    "expected_outcome": {
+      "type": "string",
+      "description": "What success looks like"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

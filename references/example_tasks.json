@@ -1,0 +1,57 @@
+[
+  {
+    "task_id": "EM-001",
+    "description": "正例：打开 Bing 搜索并验证搜索功能",
+    "url": "https://www.bing.com",
+    "requires_auth": false,
+    "auth_type": "none",
+    "timeout_seconds": 60,
+    "steps": [
+      { "action": "navigate", "value": "https://www.bing.com" },
+      { "action": "screenshot", "screenshot_label": "bing-homepage" },
+      { "action": "tap", "target": "#sb_form_q" },
+      { "action": "type", "target": "#sb_form_q", "value": "Edge mobile automation" },
+      { "action": "tap", "target": "#sb_form_go" },
+      { "action": "wait", "wait_ms": 3000 },
+      { "action": "screenshot", "screenshot_label": "search-results" },
+      { "action": "assert_text", "target": "Edge", "value": "搜索结果中应包含 Edge 相关内容" }
+    ],
+    "expected_outcome": "成功加载 Bing 首页，完成搜索，结果页面正常渲染",
+    "tags": ["positive", "search", "basic"]
+  },
+  {
+    "task_id": "EM-002",
+    "description": "负例：访问不存在的域名，验证错误处理",
+    "url": "https://this-domain-does-not-exist-12345.example",
+    "requires_auth": false,
+    "auth_type": "none",
+    "timeout_seconds": 30,
+    "steps": [
+      { "action": "navigate", "value": "https://this-domain-does-not-exist-12345.example" },
+      { "action": "wait", "wait_ms": 5000 },
+      { "action": "screenshot", "screenshot_label": "error-page" },
+      { "action": "assert_text", "target": "can't reach", "value": "应显示无法访问页面的错误信息" }
+    ],
+    "expected_outcome": "Edge 显示错误页面（如 'Hmm, we can't reach this page'），不会崩溃",
+    "tags": ["negative", "error-handling"]
+  },
+  {
+    "task_id": "EM-003",
+    "description": "MSA 登录场景：打开 Edge 同步设置并触发登录流程",
+    "url": "edge://settings/profiles",
+    "requires_auth": true,
+    "auth_type": "msa",
+    "timeout_seconds": 120,
+    "steps": [
+      { "action": "navigate", "value": "edge://settings/profiles" },
+      { "action": "wait", "wait_ms": 2000 },
+      { "action": "screenshot", "screenshot_label": "profile-settings" },
+      { "action": "tap", "target": "Sign in" },
+      { "action": "wait", "wait_ms": 3000 },
+      { "action": "screenshot", "screenshot_label": "msa-login-prompt" },
+      { "action": "assert_element", "target": "input[type='email']", "value": "应出现 MSA 邮箱输入框" }
+    ],
+    "expected_outcome": "成功导航到登录页面，出现 Microsoft 账号登录表单",
+    "tags": ["auth", "msa", "sync"]
+  }
+]
